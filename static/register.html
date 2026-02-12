@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join TruthLens - Create Account</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Rajdhani', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            black: '#050505',
+                            dark: '#0a0a0a',
+                            blue: '#007bff', /* Reference Blue */
+                            blueHover: '#0056b3'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #e0e0e0;
+        }
+
+        .noir-bg {
+            background-image: url('/static/noir_bg.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            color: #000;
+        }
+
+        .glass-input:focus {
+            background: #fff;
+            outline: 2px solid #007bff;
+        }
+
+        .btn-blue {
+            background: linear-gradient(to bottom, #2196F3, #0d47a1);
+            border: 1px solid #0d47a1;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-blue:hover {
+            filter: brightness(1.1);
+        }
+    </style>
+</head>
+
+<body class="h-screen flex overflow-hidden">
+
+    <!-- Left Side - Image -->
+    <div class="hidden lg:block w-1/2 h-full noir-bg relative">
+        <div class="absolute inset-0 bg-black/30"></div>
+    </div>
+
+    <!-- Right Side - Form -->
+    <div class="w-full lg:w-1/2 h-full flex items-center justify-center bg-zinc-900 border-l border-zinc-800">
+        <div class="w-full max-w-md p-8">
+
+            <!-- Logo -->
+            <div class="text-center mb-8">
+                <div class="flex items-center justify-center gap-2 mb-2">
+                    <i class="fa-solid fa-eye text-4xl text-cyber-blue"></i>
+                    <span class="text-4xl font-display font-bold text-white tracking-widest">TRUTH<span
+                            class="text-cyber-blue">LENS</span></span>
+                </div>
+                <h2 class="text-2xl font-display font-bold text-white uppercase tracking-wider">Create Your Account</h2>
+            </div>
+
+            <!-- Form -->
+            <form action="#" class="space-y-6">
+
+                <div>
+                    <input type="email" placeholder="Email"
+                        class="w-full p-4 rounded text-lg glass-input font-sans placeholder-gray-500" required>
+                </div>
+
+                <div>
+                    <input type="text" placeholder="Username"
+                        class="w-full p-4 rounded text-lg glass-input font-sans placeholder-gray-500" required>
+                </div>
+
+                <div>
+                    <input type="password" placeholder="Password"
+                        class="w-full p-4 rounded text-lg glass-input font-sans placeholder-gray-500" required>
+                </div>
+
+                <div>
+                    <select
+                        class="w-full p-4 rounded text-lg glass-input font-sans text-gray-700 cursor-pointer appearance-none">
+                        <option value="" disabled selected>--Select Your Membership Type--</option>
+                        <option value="free">Free Investigator</option>
+                        <option value="pro">Pro Detective ($9.99/mo)</option>
+                        <option value="agency">Agency License</option>
+                    </select>
+                </div>
+
+                <button type="submit"
+                    class="w-full py-4 rounded text-xl font-display font-bold text-white btn-blue tracking-widest uppercase transition-all shadow-lg shadow-blue-900/50">
+                    Next
+                </button>
+
+                <!-- Footer Links -->
+                <div class="flex items-start gap-3 mt-6">
+                    <input type="checkbox" id="terms" class="mt-1 w-4 h-4 cursor-pointer">
+                    <label for="terms" class="text-sm text-gray-400 leading-tight cursor-pointer select-none">
+                        By proceeding, I agree to the <a href="#" class="underline hover:text-white">Terms</a> and <a
+                            href="#" class="underline hover:text-white">Privacy Policy</a>, and certify that I am 18
+                        years of age or older.
+                    </label>
+                </div>
+
+                <div class="text-center mt-8 pt-8 border-t border-zinc-800">
+                    <p class="text-gray-400">Already have an account? <a href="/login"
+                            class="text-cyber-blue font-bold hover:underline">Log In</a></p>
+                </div>
+
+            </form>
+
+            <!-- Bottom Links -->
+            <div class="mt-12 text-center text-xs text-blue-500 space-x-2">
+                <a href="#" class="hover:underline">Cancel Subscription</a> |
+                <a href="#" class="hover:underline">Retrieve Password</a> |
+                <a href="#" class="hover:underline">Customer Service</a>
+            </div>
+            <div class="mt-4 text-center text-[10px] text-gray-600">
+                <p>Your IP Address has been logged for fraud protection.</p>
+                <p class="mt-1">&copy; 2026 TruthLens Systems. Secure Connection Verified.</p>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

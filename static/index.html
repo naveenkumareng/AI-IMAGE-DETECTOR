@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinitum - AI TruthLens</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Futuristic Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Rajdhani', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            black: '#050505',
+                            dark: '#0a0a0a',
+                            panel: '#111',
+                            pink: '#ff0055',    /* Neon Pink */
+                            cyan: '#00f3ff',    /* Neon Cyan */
+                            purple: '#bd00ff',
+                        }
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #111 1px, transparent 1px), linear-gradient(to bottom, #111 1px, transparent 1px)",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #e0e0e0;
+            background-image:
+                linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* Glitch Effect for Title */
+        .glitch-text {
+            position: relative;
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0% {
+                text-shadow: 2px 2px 0px #ff0055, -2px -2px 0px #00f3ff;
+            }
+
+            90% {
+                text-shadow: 2px 2px 0px #ff0055, -2px -2px 0px #00f3ff;
+            }
+
+            92% {
+                text-shadow: -2px 2px 0px #ff0055, 2px -2px 0px #00f3ff;
+                transform: translate(2px, -2px);
+            }
+
+            94% {
+                text-shadow: 2px -2px 0px #ff0055, -2px 2px 0px #00f3ff;
+                transform: translate(-2px, 2px);
+            }
+
+            96% {
+                text-shadow: 0px 0px 0px transparent;
+                transform: translate(0);
+            }
+
+            100% {
+                text-shadow: 2px 2px 0px #ff0055, -2px -2px 0px #00f3ff;
+            }
+        }
+
+        /* Cyberpunk Panel */
+        .cyber-panel {
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid #333;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            position: relative;
+            backdrop-filter: blur(10px);
+            clip-path: polygon(0 0,
+                    100% 0,
+                    100% calc(100% - 20px),
+                    calc(100% - 20px) 100%,
+                    0 100%);
+        }
+
+        .cyber-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #ff0055, #00f3ff);
+            z-index: 10;
+        }
+
+        .cyber-panel::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, transparent 50%, rgba(255, 0, 85, 0.5) 50%);
+        }
+
+        /* Cyber Button */
+        .cyber-btn {
+            background: transparent;
+            border: 1px solid #ff0055;
+            color: #ff0055;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', sans-serif;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        .cyber-btn:hover {
+            background: #ff0055;
+            color: #000;
+            box-shadow: 0 0 15px #ff0055;
+            text-shadow: none;
+        }
+
+        .cyber-btn.cyan {
+            border-color: #00f3ff;
+            color: #00f3ff;
+        }
+
+        .cyber-btn.cyan:hover {
+            background: #00f3ff;
+            color: #000;
+            box-shadow: 0 0 15px #00f3ff;
+        }
+
+        /* Upload Zone */
+        .cyber-upload {
+            border: 2px dashed #333;
+            background: rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+        }
+
+        .cyber-upload:hover,
+        .cyber-upload.dragover {
+            border-color: #00f3ff;
+            background: rgba(0, 243, 255, 0.05);
+            box-shadow: inset 0 0 20px rgba(0, 243, 255, 0.1);
+        }
+
+        /* CRT Scanline */
+        .scan-line {
+            width: 100%;
+            height: 2px;
+            background: #ff0055;
+            position: absolute;
+            z-index: 20;
+            animation: scan 2s linear infinite;
+            box-shadow: 0 0 10px #ff0055;
+            display: none;
+        }
+
+        .scanning .scan-line {
+            display: block;
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0;
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+
+        /* Risk Alert Animation */
+        .risk-alert {
+            animation: flash-red 1s infinite alternate;
+        }
+
+        @keyframes flash-red {
+            from {
+                box-shadow: 0 0 10px #ff0055, inset 0 0 10px #ff0055;
+                border-color: #ff0055;
+            }
+
+            to {
+                box-shadow: 0 0 30px #ff0055, inset 0 0 30px #ff0055;
+                border-color: #ff0000;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff0055;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col font-sans overflow-x-hidden selection:bg-cyber-pink selection:text-black">
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 bg-cyber-black/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <i class="fa-solid fa-eye text-3xl text-cyber-cyan animate-pulse"></i>
+                        <div class="absolute inset-0 blur-sm bg-cyber-cyan/50 rounded-full animate-pulse"></div>
+                    </div>
+                    <span class="text-3xl font-display font-bold tracking-wider text-white">
+                        TRUTH<span class="text-cyber-pink glitch-text">LENS</span>
+                    </span>
+                </div>
+
+                <div class="hidden md:flex items-center gap-8">
+                    <div class="text-xs font-mono text-cyber-cyan/70">
+                        SYS.STATUS: <span class="text-green-500">ONLINE</span>
+                    </div>
+                    <div class="text-xs font-mono text-cyber-cyan/70">
+                        VERSION: <span class="text-white">2.4.0-CYBER</span>
+                    </div>
+                    <button class="cyber-btn px-6 py-2 text-sm font-bold">
+                        ACCESS TERMINAL
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full relative">
+
+        <!-- Background Elements -->
+        <div class="absolute top-20 left-10 w-64 h-64 bg-cyber-pink/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-cyber-cyan/5 rounded-full blur-3xl pointer-events-none">
+        </div>
+
+        <!-- Hero Section -->
+        <div class="text-center mb-16 relative z-10">
+            <h1 class="text-5xl md:text-7xl font-display font-bold mb-6 text-white leading-tight">
+                DETECT THE <span class="text-cyber-cyan">SYNTHETIC</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto font-light tracking-wide">
+                Advanced Neural Forensics for the <span class="text-cyber-pink font-semibold">Post-Truth Era</span>.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+            <!-- Upload & Controls (Left) -->
+            <div class="lg:col-span-12 space-y-8">
+
+                <div class="cyber-panel p-1">
+                    <div class="p-8 bg-black/40 h-full">
+
+                        <!-- Upload Interface -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+                            <!-- Drop Zone -->
+                            <div id="drop-zone"
+                                class="cyber-upload h-96 relative flex flex-col items-center justify-center cursor-pointer group rounded-sm">
+                                <input type="file" id="file-input" class="hidden" accept="image/*">
+
+                                <!-- Scan Line Animation -->
+                                <div class="scan-line"></div>
+
+                                <!-- Placeholder -->
+                                <div id="upload-placeholder"
+                                    class="text-center p-8 transition-all group-hover:scale-105">
+                                    <div
+                                        class="w-20 h-20 border border-cyber-cyan/30 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:border-cyber-cyan group-hover:shadow-[0_0_20px_#00f3ff]">
+                                        <i class="fa-solid fa-cloud-upload-alt text-4xl text-cyber-cyan"></i>
+                                    </div>
+                                    <h3 class="text-2xl font-display font-medium text-white mb-2">INITIATE UPLOAD</h3>
+                                    <p class="text-sm font-mono text-gray-500">SUPPORTED FORMATS: JPG, PNG, WEBP</p>
+
+                                    <div
+                                        class="mt-8 inline-block px-4 py-1 border border-white/10 text-xs font-mono text-gray-400">
+                                        DRAG & DROP ENABLED
+                                    </div>
+                                </div>
+
+                                <!-- Preview -->
+                                <div id="preview-container" class="hidden w-full h-full relative p-2">
+                                    <img id="image-preview" class="w-full h-full object-contain border border-white/10"
+                                        src="" alt="Subject">
+
+                                    <button id="remove-file"
+                                        class="absolute top-4 right-4 bg-cyber-pink text-black w-8 h-8 flex items-center justify-center hover:bg-white transition-colors z-30 font-bold clip-path-polygon">
+                                        <i class="fa-solid fa-times"></i>
+                                    </button>
+
+                                    <!-- HUD Overlay -->
+                                    <div class="absolute inset-0 pointer-events-none border border-white/5">
+                                        <div
+                                            class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-cyber-cyan">
+                                        </div>
+                                        <div
+                                            class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-cyber-cyan">
+                                        </div>
+                                        <div
+                                            class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-cyber-cyan">
+                                        </div>
+                                        <div
+                                            class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-cyber-cyan">
+                                        </div>
+
+                                        <div
+                                            class="absolute bottom-4 left-4 text-[10px] font-mono text-cyber-cyan/80 bg-black/50 px-2">
+                                            IMG.SRC.RAW
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Controls -->
+                            <div class="flex flex-col justify-center space-y-8">
+                                <div>
+                                    <h3 class="text-xl font-display text-cyber-pink mb-4 flex items-center gap-2">
+                                        <i class="fa-solid fa-crosshairs"></i> TARGET PARAMETERS
+                                    </h3>
+
+                                    <div class="space-y-6">
+                                        <div class="group">
+                                            <label
+                                                class="block text-xs font-mono text-cyber-cyan mb-2">SOURCE_PLATFORM</label>
+                                            <select id="platform-select"
+                                                class="w-full bg-black border border-white/20 text-white px-4 py-3 focus:border-cyber-cyan focus:outline-none focus:shadow-[0_0_10px_rgba(0,243,255,0.3)] font-mono text-sm transition-all appearance-none cursor-pointer">
+                                                <option value="social">SOCIAL_MEDIA_FEED</option>
+                                                <option value="news">NEWS_BROADCAST</option>
+                                                <option value="marketplace">DIGITAL_MARKETPLACE</option>
+                                                <option value="dating">DATING_PROFILE</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="group">
+                                            <label class="block text-xs font-mono text-cyber-cyan mb-2">METADATA_CAPTION
+                                                [OPTIONAL]</label>
+                                            <textarea id="caption-input" rows="3"
+                                                class="w-full bg-black border border-white/20 text-white px-4 py-3 focus:border-cyber-cyan focus:outline-none focus:shadow-[0_0_10px_rgba(0,243,255,0.3)] font-mono text-sm transition-all placeholder:text-white/20"
+                                                placeholder="ENTER CAPTION FOR CONTEXTUAL ANALYSIS..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button id="analyze-btn"
+                                    class="cyber-btn cyan w-full py-5 text-lg font-bold tracking-widest disabled:opacity-50 disabled:cursor-not-allowed group">
+                                    <span id="btn-text">INITIATE SCAN</span>
+                                    <span id="btn-loading" class="hidden flex items-center justify-center gap-3">
+                                        <i class="fa-solid fa-circle-notch fa-spin"></i> PROCESSING NEURAL NET
+                                    </span>
+                                </button>
+
+                                <div class="text-center">
+                                    <p class="text-[10px] font-mono text-gray-600">
+                                        SECURE CONNECTION ESTABLISHED. ENCRYPTION: AES-256
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULTS SECTION -->
+            <div id="results-section" class="lg:col-span-12 hidden opacity-0 transition-opacity duration-700">
+
+                <!-- Huge Risk Alert Banner -->
+                <div id="risk-alert-banner"
+                    class="hidden w-full mb-8 bg-red-900/20 border-2 border-cyber-pink p-6 text-center risk-alert">
+                    <h2 class="text-4xl md:text-5xl font-display font-black text-cyber-pink tracking-widest uppercase">
+                        <i class="fa-solid fa-triangle-exclamation"></i> RISK ALERT <i
+                            class="fa-solid fa-triangle-exclamation"></i>
+                    </h2>
+                    <p class="text-xl font-mono text-white mt-2">ARTIFICIAL PATTERNS DETECTED. HIGH PROBABILITY OF
+                        MANIPULATION.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                    <!-- Verdict Panel -->
+                    <div class="cyber-panel p-1">
+                        <div class="p-6 bg-black/60 h-full flex flex-col justify-between">
+                            <div>
+                                <h4 class="text-xs font-mono text-gray-500 mb-4">ANALYSIS_VERDICT</h4>
+                                <div class="flex items-center gap-4 mb-6">
+                                    <div id="verdict-icon"
+                                        class="w-16 h-16 border border-current rounded-none flex items-center justify-center text-3xl shadow-[0_0_15px_currentColor]">
+                                        <i class="fa-solid fa-shield-halved"></i>
+                                    </div>
+                                    <div>
+                                        <h2 id="verdict-title"
+                                            class="text-3xl font-display font-bold text-white uppercase">SAFE</h2>
+                                        <p id="verdict-desc" class="text-sm font-mono text-gray-400">NO ANOMALIES
+                                            DETECTED</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-mono text-gray-400 mb-1">
+                                    <span>REALITY_INDEX</span>
+                                    <span id="confidence-text">98% ORGANIC</span>
+                                </div>
+                                <div class="w-full bg-gray-900 h-1 border border-white/10">
+                                    <div id="confidence-bar" class="bg-cyber-cyan h-full shadow-[0_0_10px_currentColor]"
+                                        style="width: 2%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Forensics Panel -->
+                    <div class="cyber-panel p-1">
+                        <div class="p-6 bg-black/60 h-full">
+                            <h4 class="text-xs font-mono text-gray-500 mb-4">FORENSIC_DATA: ERROR_LEVEL_ANALYSIS</h4>
+
+                            <div
+                                class="relative w-full h-40 border border-white/10 bg-black overflow-hidden mb-4 group">
+                                <img id="ela-image"
+                                    class="w-full h-full object-contain opacity-80 group-hover:opacity-100 transition-opacity"
+                                    src="" alt="ELA">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent pointer-events-none">
+                                </div>
+                                <div class="absolute bottom-2 left-2 text-[10px] font-mono text-cyber-pink">
+                                    COMPRESSION_ARTIFACTS</div>
+                            </div>
+
+                            <div class="space-y-3 font-mono text-sm">
+                                <div class="flex justify-between border-b border-white/5 pb-2">
+                                    <span class="text-gray-400">NOISE_PATTERN</span>
+                                    <span id="signal-artifacts" class="text-cyber-cyan">CONSISTENT</span>
+                                </div>
+                                <div class="flex justify-between border-b border-white/5 pb-2">
+                                    <span class="text-gray-400">METADATA_INTEGRITY</span>
+                                    <span id="signal-metadata" class="text-cyber-pink">STRIPPED</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Context Panel -->
+                    <div class="cyber-panel p-1">
+                        <div class="p-6 bg-black/60 h-full">
+                            <h4 class="text-xs font-mono text-gray-500 mb-4">CONTEXTUAL_RISK_ASSESSMENT</h4>
+
+                            <div class="bg-white/5 p-4 border-l-2 border-cyber-cyan mb-4">
+                                <p class="text-[10px] text-cyber-cyan mb-1">INTENT_ANALYSIS</p>
+                                <p id="intent-text" class="text-sm italic text-gray-300">"Subject appears neutral."</p>
+                            </div>
+
+                            <div class="flex items-center justify-between mt-6">
+                                <span class="text-sm font-mono text-gray-400">TOTAL_RISK_SCORE</span>
+                                <span id="risk-score-display"
+                                    class="text-4xl font-display font-bold text-white">0.05</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-black/50 backdrop-blur pb-8 pt-8">
+        <div class="max-w-7xl mx-auto text-center px-4">
+            <p class="text-[10px] font-mono text-gray-600">
+                &copy; 2026 TRUTHLENS SYSTEMS // SECURE FORENSIC SUITE // ALL RIGHTS RESERVED
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // --- LOGIC ---
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const uploadPlaceholder = document.getElementById('upload-placeholder');
+        const previewContainer = document.getElementById('preview-container');
+        const imagePreview = document.getElementById('image-preview');
+        const removeFileBtn = document.getElementById('remove-file');
+        const analyzeBtn = document.getElementById('analyze-btn');
+        const resultsSection = document.getElementById('results-section');
+        const riskBanner = document.getElementById('risk-alert-banner');
+
+        // File Handling
+        dropZone.addEventListener('click', (e) => {
+            if (e.target !== removeFileBtn && !removeFileBtn.contains(e.target)) fileInput.click();
+        });
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            handleFile(e.dataTransfer.files[0]);
+        });
+
+        fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+
+        function handleFile(file) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                imagePreview.src = e.target.result;
+                uploadPlaceholder.classList.add('hidden');
+                previewContainer.classList.remove('hidden');
+                resultsSection.classList.add('hidden');
+                resultsSection.classList.remove('opacity-100');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        removeFileBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            fileInput.value = '';
+            uploadPlaceholder.classList.remove('hidden');
+            previewContainer.classList.add('hidden');
+            resultsSection.classList.add('hidden');
+        });
+
+        // Analysis
+        analyzeBtn.addEventListener('click', async () => {
+            if (!fileInput.files[0] && !imagePreview.src) return;
+
+            const btnText = document.getElementById('btn-text');
+            const btnLoading = document.getElementById('btn-loading');
+
+            // Loading State
+            btnText.classList.add('hidden');
+            btnLoading.classList.remove('hidden');
+            analyzeBtn.disabled = true;
+            dropZone.classList.add('scanning');
+
+            const formData = new FormData();
+            if (fileInput.files[0]) formData.append('file', fileInput.files[0]);
+            formData.append('platform', document.getElementById('platform-select').value);
+            formData.append('caption', document.getElementById('caption-input').value);
+
+            try {
+                // Try localhost API
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    showResults(data);
+                } else {
+                    console.error("API Error");
+                    alert("System Malfunction: API Unreachable.");
+                }
+
+            } catch (error) {
+                console.error("Connection Error", error);
+                alert("Connection Failed. Ensure Neural Net (API) is Online.");
+            } finally {
+                btnText.classList.remove('hidden');
+                btnLoading.classList.add('hidden');
+                analyzeBtn.disabled = false;
+                dropZone.classList.remove('scanning');
+            }
+        });
+
+        function showResults(data) {
+            resultsSection.classList.remove('hidden');
+            void resultsSection.offsetWidth;
+            resultsSection.classList.add('opacity-100');
+
+            // Data Mapping
+            const vData = data.verdict_data;
+            const isRisk = vData.score > 0.5 || data.signals.ml_probability > 0.5;
+
+            // 1. Verdict Title
+            const titleEl = document.getElementById('verdict-title');
+            titleEl.textContent = vData.title;
+            document.getElementById('verdict-desc').textContent = vData.desc;
+
+            // 2. Icon & Color
+            const iconContainer = document.getElementById('verdict-icon');
+
+            // Cyberpunk Color Mapping
+            let themeColor = 'text-green-500 shadow-[0_0_15px_#22c55e] border-green-500'; // Safe
+            if (vData.color === 'red') themeColor = 'text-cyber-pink shadow-[0_0_20px_#ff0055] border-cyber-pink';
+            else if (vData.color === 'yellow') themeColor = 'text-yellow-400 shadow-[0_0_15px_#facc15] border-yellow-400';
+            else if (vData.color === 'blue') themeColor = 'text-cyber-cyan shadow-[0_0_15px_#00f3ff] border-cyber-cyan';
+
+            iconContainer.className = `w-16 h-16 border rounded-none flex items-center justify-center text-3xl ${themeColor}`;
+            iconContainer.innerHTML = `<i class="fa-solid fa-${vData.icon}"></i>`;
+
+            // Text Color
+            if (vData.color === 'red') titleEl.className = 'text-3xl font-display font-bold text-cyber-pink uppercase glitch-text';
+            else if (vData.color === 'blue') titleEl.className = 'text-3xl font-display font-bold text-cyber-cyan uppercase';
+            else titleEl.className = 'text-3xl font-display font-bold text-white uppercase';
+
+            // 3. RISK ALERT BANNER LOGIC (User Request)
+            if (isRisk || vData.color === 'red' || vData.color === 'yellow') {
+                riskBanner.classList.remove('hidden');
+                // Scroll to alert
+                riskBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                riskBanner.classList.add('hidden');
+            }
+
+            // 4. Confidence Bar
+            const prob = data.signals.ml_probability;
+            const bar = document.getElementById('confidence-bar');
+            bar.style.width = `${prob * 100}%`;
+
+            if (prob > 0.5) {
+                bar.className = 'bg-cyber-pink h-full shadow-[0_0_10px_#ff0055]';
+                document.getElementById('confidence-text').textContent = `${(prob * 100).toFixed(1)}% SYNTHETIC`;
+                document.getElementById('confidence-text').className = 'text-cyber-pink font-bold';
+            } else {
+                bar.className = 'bg-cyber-cyan h-full shadow-[0_0_10px_#00f3ff]';
+                document.getElementById('confidence-text').textContent = `${((1 - prob) * 100).toFixed(1)}% ORGANIC`;
+                document.getElementById('confidence-text').className = 'text-cyber-cyan font-bold';
+            }
+
+            // 5. Forensics & Context
+            if (data.signals.ela_image) {
+                document.getElementById('ela-image').src = data.signals.ela_image;
+            }
+
+            document.getElementById('signal-artifacts').textContent = data.signals.forensics.toUpperCase();
+            document.getElementById('intent-text').textContent = `"${data.context_analysis.summary}"`;
+            document.getElementById('risk-score-display').textContent = data.verdict_data.score.toFixed(2);
+        }
+    </script>
+</body>
+
+</html>
